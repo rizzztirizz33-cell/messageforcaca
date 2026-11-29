@@ -27,35 +27,6 @@
       position: relative;
     }
 
-    /* Tombol Kontrol Musik Melayang */
-    .music-btn {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 50;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
-      border: 2px solid #ffc2d1;
-      color: #ff4d6d;
-      font-size: 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      box-shadow: 0 6px 16px rgba(255, 77, 109, 0.2);
-      cursor: pointer;
-    }
-
-    .music-playing {
-      animation: spinSlow 4s linear infinite;
-    }
-
-    @keyframes spinSlow {
-      100% { transform: rotate(360deg); }
-    }
-
     /* Hiasan jejak kaki kucing melayang di background */
     .bg-paws {
       position: fixed;
@@ -163,10 +134,18 @@
     }
 
     .message {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       line-height: 1.65;
       color: #5c434a;
       margin-bottom: 18px;
+    }
+
+    .message-long {
+      text-align: left;
+      background: #fffafb;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid #ffe5ec;
     }
 
     .question-box {
@@ -177,7 +156,7 @@
       font-weight: 800;
       font-size: 1.1rem;
       color: #c9184a;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .cat-speech {
@@ -223,10 +202,11 @@
     }
 
     #btnNo {
-      background: #f1e4e8;
-      color: #7d6269;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      z-index: 4;
+      background: #ffe5ec;
+      color: #ff4d6d;
+      border: 2px solid #ffb3c1;
+      box-shadow: 0 4px 12px rgba(255, 77, 109, 0.15);
+      z-index: 40;
     }
 
     .footer-sign {
@@ -281,9 +261,6 @@
   <audio id="bgMusic" preload="auto" loop>
     <source src="ex.mp3" type="audio/mpeg">
   </audio>
-
-  <!-- Tombol Play/Pause Musik -->
-  <button id="musicBtn" class="music-btn" title="Putar / Hentikan Musik">🔇</button>
 
   <!-- Background jejak kaki kucing -->
   <div class="bg-paws" id="bgPaws"></div>
@@ -380,7 +357,7 @@
     <!-- SLIDE 2: PESAN UTAMA & PERTANYAAN -->
     <div id="askSection" class="hidden">
       <h1>Hai iyaa Kamu... ✨</h1>
-      <p class="message">
+      <p class="message message-long">
         Sebenarnya udah lama aku pengen bilang ini. Tadinya mau nanti pas ketemu tapi gak sempet aja, jadi aku lewat ini nyampainnya. Aku gak bisa romantis atau apa itu, di sini aku cuman mau ngungkapin apa yang ada di isi hati aku yang bisa dibilang mengganjal. Aku suka sama kamu dari awal ketemu, juga aku gak tau apa alasannya aku suka sama kamu, mungkin kalau dijelaskan hampir sama dengan lagu LANY "YOU". Maaf ya kalau semisalnya kecepetan dan kurang enak di hati kamu. Kalau kamu belum bisa jawab it's okay gpp, kira-kira mau gak ehk? Iya mungkin aku tau aku masih banyak kurangnya, tapi mau gak kita tumbuh dan berproses bareng? Dan mungkin juga aku belum bisa mengusahakan apapun buat kamu, tapi aku sedang mengusahakan untuk ke depannya. Masalah diterima atau nggaknya itu hak kamu Caa. Diterima aku syukur, gak diterima juga aku syukur karena pernah ketemu sama kamu. Tapi harapanku untuk saat ini sih kamu bisa menerima dan membalasnya ya, walaupun aku menganggapnya sebuah ketidakmungkinan. Yang terpenting aku sudah ngungkapin dan jujur sama diri aku dan ke kamu juga.
       </p>
       <div class="question-box">
@@ -390,7 +367,7 @@
 
       <div class="btn-group">
         <button id="btnYes" class="btn-primary">Mau banget! ❤️</button>
-        <button id="btnNo"> Mau </button>
+        <button id="btnNo">Mau 🥺</button>
       </div>
     </div>
 
@@ -415,35 +392,12 @@
 
     document.getElementById("waLink").href = `https://wa.me/${nomorWhatsApp}?text=${pesanWA}`;
 
-    // 2. Pengaturan Musik Latar (Putar normal dari awal)
+    // 2. Pengaturan Musik Latar (Otomatis jalan saat klik "Buka Pesannya")
     const bgMusic = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicBtn");
-    let isPlaying = false;
 
     function playMusic() {
-      bgMusic.play().then(() => {
-        isPlaying = true;
-        musicBtn.textContent = "🎵";
-        musicBtn.classList.add("music-playing");
-      }).catch(() => {
-        isPlaying = false;
-      });
+      bgMusic.play().catch(() => {});
     }
-
-    function pauseMusic() {
-      bgMusic.pause();
-      isPlaying = false;
-      musicBtn.textContent = "🔇";
-      musicBtn.classList.remove("music-playing");
-    }
-
-    musicBtn.addEventListener("click", () => {
-      if (isPlaying) {
-        pauseMusic();
-      } else {
-        playMusic();
-      }
-    });
 
     // 3. Efek background jejak kaki kucing melayang
     const bgPaws = document.getElementById("bgPaws");
@@ -458,7 +412,7 @@
       bgPaws.appendChild(span);
     }
 
-    // 4. Logika Pindah dari Slide 1 ke Slide 2 + Putar Lagu
+    // 4. Logika Pindah dari Slide 1 ke Slide 2 + Otomatis Putar Lagu
     const btnNext = document.getElementById("btnNext");
     const introSection = document.getElementById("introSection");
     const askSection = document.getElementById("askSection");
@@ -472,7 +426,7 @@
       topBadge.textContent = "🐾 Pesan Rahasia dari Kucing Pembawa Cinta";
     });
 
-    // 5. Logika Tombol "Nggak" yang Kabur & Kucing Melas
+    // 5. Logika Tombol "Mau 🥺" Clingy yang Kabur & Kucing Melas
     const btnNo = document.getElementById("btnNo");
     const btnYes = document.getElementById("btnYes");
     const catSpeech = document.getElementById("catSpeech");
@@ -480,12 +434,20 @@
     const catSad = document.getElementById("catSad");
     const catHappy = document.getElementById("catHappy");
 
+    const teksTombolClingy = [
+      "Mau bangettt 🥺❤️",
+      "Mauuu pokoknya 😭🫶",
+      "Iya mau banget kokk 💕",
+      "Mau banget plisss 🥹✨",
+      "Mauuu banget!! ❤️🐾"
+    ];
+
     const rayuanKucing = [
-      "Meowww! Jangan pencet yang itu dong 😿",
-      "Eits meleset! Kucingnya sedih lho 🥺",
-      "Tombol 'Nggak' lagi gangguan teknis 🐾",
-      "Yakin nih? Lihat muka kucingnya melas banget...",
-      "Udah pencet yang pink aja, dijamin bahagia! ❤️"
+      "Meowww! Eits tombolnya salting tuh jadi 'Mau banget' 🥺❤️",
+      "Kucingnya manja nih, pencet yang pink aja biar makin disayang 😭🫶",
+      "Dua-duanya 'Mau' kok, gak ada pilihan lain wleee 🐾💕",
+      "Jangan lari-lari dong, sini peluk dulu lewat tombol pink 🥹✨",
+      "Udah mentok 'Mau banget' nih, tinggal klik yang gede aja! ❤️"
     ];
 
     let dodgeCount = 0;
@@ -494,9 +456,14 @@
     function kaburTombol(e) {
       if (e) e.preventDefault();
 
+      if (btnNo.parentElement !== document.body) {
+        document.body.appendChild(btnNo);
+      }
+
       catNormal.classList.add("hidden");
       catSad.classList.remove("hidden");
 
+      btnNo.textContent = teksTombolClingy[dodgeCount % teksTombolClingy.length];
       catSpeech.textContent = rayuanKucing[dodgeCount % rayuanKucing.length];
       dodgeCount++;
 
