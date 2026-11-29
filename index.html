@@ -278,8 +278,11 @@
 <body>
 
   <!-- File Audio (Simpan file dari kamu dengan nama lagu.mpeg atau lagu.mp3 di folder yang sama) -->
-  <audio id="bgMusic" preload="auto">
-    <source src="d:\ex.mp3" type="audio/mp3">
+  <audio id="bgMusic" preload="metadata">
+  <source src="ex.mp3" type="audio/mpeg">
+  <source src="ex.mpeg" type="audio/mpeg">
+  <source src="ex.m4a" type="audio/mp4">
+</audio>
     
   </audio>
 
@@ -423,9 +426,18 @@
     const akhirReff = 173; // 02:53 (akhir bagian reff)
     let isPlaying = false;
 
-    function setKeAwalReff() {
-      if (bgMusic.readyState >= 1) {
-        bgMusic.currentTime = awalReff;
+    function playMusic() {
+  bgMusic.play().then(() => {
+    if (bgMusic.currentTime < awalReff - 0.5 || bgMusic.currentTime >= akhirReff) {
+      bgMusic.currentTime = awalReff;
+    }
+    isPlaying = true;
+    musicBtn.textContent = "🎵";
+    musicBtn.classList.add("music-playing");
+  }).catch(() => {
+    isPlaying = false;
+  });
+}
       }
     }
 
